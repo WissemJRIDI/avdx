@@ -33,6 +33,8 @@ esac
 EOS
 chmod +x "$TMP/sdk/emulator/emulator" "$TMP/sdk/platform-tools/adb"
 export ANDROID_HOME="$TMP/sdk" ANDROID_SDK_ROOT="" HOME="$TMP"
+# Isolate from any real SDK on the runner PATH (macOS images ship one).
+export PATH="/usr/bin:/bin"
 
 run "$AVDX" --help;          check "help" 0 "Usage:" "$OUT" "$CODE"
 run "$AVDX" --version;       check "version" 0 "avdx 1.0.0" "$OUT" "$CODE"
