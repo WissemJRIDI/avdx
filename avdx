@@ -3,7 +3,7 @@
 # Works on macOS (bash 3.2+) and Linux. No dependencies beyond the Android SDK.
 set -u
 
-VERSION="1.0.0"
+VERSION="1.0.1"
 PROG="avdx"
 
 COLD=0
