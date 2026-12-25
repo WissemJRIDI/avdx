@@ -6,26 +6,29 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Fixed
-- Usage errors (unknown command, missing/extra arguments) are now
-  reported before the Android SDK lookup, so they are no longer masked
-  by "emulator not found" on machines without the SDK.
-
-### Added
-- Stub-SDK test suite (`tests/test_avdx.sh`) and GitHub Actions CI
-  (Ubuntu + macOS, ShellCheck on Linux).
-- CONTRIBUTING.md, SECURITY.md, .gitignore, .env.example.
-
-## [1.0.0] - tag pending
+## [1.0.0] - 2026-12-25
 
 Initial release.
 
 ### Added
 - Interactive arrow-key menu for Android Virtual Devices with
-  cold-boot / wipe-data / headless toggles.
-- `list`, `run <name>`, and `stop [name]` subcommands.
+  cold-boot / wipe-data / headless toggles and running markers.
+- `list`, `run <name>`, and `stop [name]` subcommands, with
+  `-- <args>` passthrough to the emulator.
 - SDK discovery via `PATH`, `$ANDROID_HOME`, `$ANDROID_SDK_ROOT`,
-  `~/Library/Android/sdk`, and `~/Android/Sdk`.
+  `~/Library/Android/sdk`, `~/Android/Sdk`, and Homebrew
+  command-line-tools locations.
 - Homebrew formula (`avdx.rb`, mirrored in the tap).
+- README with demo GIF, architecture/troubleshooting docs, MIT LICENSE.
+- Stub-SDK test suite (`tests/test_avdx.sh`) and GitHub Actions CI
+  (Ubuntu + macOS, ShellCheck, local-link check).
+- CONTRIBUTING.md, SECURITY.md, issue/PR templates, .gitignore,
+  .env.example.
+
+### Fixed
+- Usage errors (unknown command, missing/extra arguments) are reported
+  before the Android SDK lookup, so they are not masked by
+  "emulator not found" on machines without the SDK.
 
 [Unreleased]: https://github.com/WissemJRIDI/avdx/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/WissemJRIDI/avdx/releases/tag/v1.0.0

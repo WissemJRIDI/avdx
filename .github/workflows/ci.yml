@@ -3,11 +3,16 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
@@ -22,3 +27,25 @@ jobs:
         run: bash tests/test_avdx.sh
       - name: Version smoke test
         run: ./avdx --version && ./avdx --help
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Local Markdown links resolve
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          bad = []
+          for root, _, files in os.walk('.'):
+              if '/.git' in root: continue
+              for f in files:
+                  if not f.endswith('.md'): continue
+                  p = os.path.join(root, f)
+                  for target in re.findall(r'\]\(([^)]+)\)', open(p).read()):
+                      t = target.split('#')[0].strip()
+                      if not t or '://' in t or t.startswith('mailto:'): continue
+                      if not os.path.exists(os.path.normpath(os.path.join(root, t))):
+                          bad.append(f'{p}: {target}')
+          print('\n'.join(bad) if bad else 'all local links OK')
+          sys.exit(1 if bad else 0)
+          PY

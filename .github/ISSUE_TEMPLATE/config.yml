@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting
+    url: https://github.com/WissemJRIDI/avdx/blob/main/docs/troubleshooting.md
+    about: SDK not found, no AVDs, emulator exits immediately
+  - name: Security issues
+    url: https://github.com/WissemJRIDI/avdx/security/advisories/new
+    about: Report vulnerabilities privately, not as public issues
