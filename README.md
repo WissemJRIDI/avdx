@@ -11,10 +11,12 @@
 
 ## Demo
 
-![avdx demo: interactive AVD menu, cold-boot and headless toggles, launch, then list output](docs/demo.gif)
+![avdx demo: real terminal capture of the interactive AVD menu, cold-boot and headless toggles, launch, list and stop](docs/demo.gif)
 
-*Menu → toggle cold boot + headless → launch → `avdx list`. Regenerate with
-the committed [VHS tape](docs/demo.tape); frame spec in
+*Real terminal capture (not an illustration) against a stub Android SDK with
+dummy AVDs (`Pixel_8`, `Pixel_Tablet`, `Wear_OS_Large`): menu → toggle cold
+boot + headless → launch → `avdx list` → `avdx stop Pixel_8`, with burned-in
+captions. No real emulator was booted. Capture notes in
 [docs/demo.md](docs/demo.md).*
 
 ## Highlights

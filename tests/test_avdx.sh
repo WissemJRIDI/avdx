@@ -37,7 +37,7 @@ export ANDROID_HOME="$TMP/sdk" ANDROID_SDK_ROOT="" HOME="$TMP"
 export PATH="/usr/bin:/bin"
 
 run "$AVDX" --help;          check "help" 0 "Usage:" "$OUT" "$CODE"
-run "$AVDX" --version;       check "version" 0 "avdx 1.0.0" "$OUT" "$CODE"
+run "$AVDX" --version;       check "version" 0 "avdx 1.0.1" "$OUT" "$CODE"
 run "$AVDX" bogus;           check "unknown command" 1 "unknown command: bogus" "$OUT" "$CODE"
 run "$AVDX" --nope;          check "unknown option" 1 "unknown option" "$OUT" "$CODE"
 run "$AVDX" run;             check "run without name" 1 "usage: avdx run" "$OUT" "$CODE"
