@@ -2,7 +2,7 @@ class Avdx < Formula
   desc "Interactive terminal launcher for Android emulators (AVDs)"
   homepage "https://github.com/WissemJRIDI/avdx"
   url "https://github.com/WissemJRIDI/avdx/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed"
+  sha256 "ff4c97d8e4f6f21cc151ed1e263f3c92c740079e4ec2991ce2aa55c8d1ed04b9"
   license "MIT"
 
   def install
