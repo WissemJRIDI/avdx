@@ -246,6 +246,18 @@ done
 CMD=${POS[0]:-menu}
 NAME=${POS[1]:-}
 
+# Validate before touching the SDK so usage errors are reported as such,
+# even on machines without Android tooling installed.
+(( ${#POS[@]} <= 2 )) || die "too many arguments (try --help)"
+case $CMD in
+  menu|list)
+    [[ -z $NAME ]] || die "'$CMD' takes no arguments (try --help)" ;;
+  run)
+    [[ -n $NAME ]] || die "usage: $PROG run <name> [opts]" ;;
+  stop) ;;
+  *) die "unknown command: $CMD (try --help)" ;;
+esac
+
 EMULATOR=$(find_tool emulator emulator) \
   || die "Android emulator not found. Install the SDK or set ANDROID_HOME."
 ADB=$(find_tool adb platform-tools) || ADB=""

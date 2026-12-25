@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax check
+        run: bash -n avdx tests/test_avdx.sh
+      - name: ShellCheck
+        if: runner.os == 'Linux'
+        run: shellcheck avdx tests/test_avdx.sh
+      - name: Tests (stub SDK, no Android tooling needed)
+        run: bash tests/test_avdx.sh
+      - name: Version smoke test
+        run: ./avdx --version && ./avdx --help

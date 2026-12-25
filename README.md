@@ -49,3 +49,11 @@ cold/wipe/headless · `q` quit.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Development
+
+```sh
+bash tests/test_avdx.sh   # stub-SDK tests, no Android tooling needed
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
